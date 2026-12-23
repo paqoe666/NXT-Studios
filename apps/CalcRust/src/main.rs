@@ -27,8 +27,10 @@ const MUTED: Color32 = Color32::from_rgb(158, 143, 162);
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([430.0, 780.0])
-            .with_min_inner_size([360.0, 640.0])
+            .with_inner_size([430.0, 700.0])
+            .with_min_inner_size([360.0, 560.0])
+            .with_maximized(false)
+            .with_fullscreen(false)
             .with_title("CalcRust — Cosmic Calculator"),
         ..Default::default()
     };
