@@ -339,7 +339,7 @@ impl CalcRustApp {
             .rounding(egui::Rounding::same(18.0))
             .inner_margin(egui::Margin::same(17.0))
             .show(ui, |ui| {
-                ui.set_min_height(116.0);
+                ui.set_height(116.0);
                 ui.horizontal(|ui| {
                     ui.label(
                         RichText::new("LIVE PREVIEW")
