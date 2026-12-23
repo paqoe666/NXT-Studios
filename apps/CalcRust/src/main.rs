@@ -749,7 +749,7 @@ impl eframe::App for CalcRustApp {
             .frame(egui::Frame::none().inner_margin(egui::Margin::same(18.0)))
             .show(context, |ui| {
                 egui::ScrollArea::vertical()
-                    .auto_shrink([false, false])
+                    .auto_shrink([false, true])
                     .show(ui, |ui| {
                         self.draw_header(ui);
                         ui.add_space(15.0);
