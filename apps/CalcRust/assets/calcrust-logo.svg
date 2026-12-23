@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="background" cx="78%" cy="17%" r="94%">
+      <stop offset="0" stop-color="#521529"/>
+      <stop offset=".48" stop-color="#17101d"/>
+      <stop offset="1" stop-color="#09080f"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffbec6"/>
+      <stop offset=".48" stop-color="#ff3658"/>
+      <stop offset="1" stop-color="#a71139"/>
+    </linearGradient>
+    <radialGradient id="planet" cx="32%" cy="24%" r="80%">
+      <stop offset="0" stop-color="#ffbdba"/>
+      <stop offset=".25" stop-color="#ff596c"/>
+      <stop offset=".7" stop-color="#db183e"/>
+      <stop offset="1" stop-color="#72102f"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#211724"/>
+      <stop offset="1" stop-color="#100e17"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <clipPath id="icon-clip">
+      <rect x="12" y="12" width="488" height="488" rx="112"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#icon-clip)">
+    <rect width="512" height="512" fill="url(#background)"/>
+    <circle cx="405" cy="76" r="118" fill="#ed173f" opacity=".22" filter="url(#soft-glow)"/>
+
+    <g fill="#ffe5eb">
+      <circle cx="74" cy="110" r="3" opacity=".75"/>
+      <circle cx="430" cy="154" r="2.5" opacity=".8"/>
+      <circle cx="107" cy="276" r="2" opacity=".72"/>
+      <circle cx="400" cy="302" r="2" opacity=".55"/>
+      <circle cx="82" cy="393" r="2.5" opacity=".7"/>
+      <circle cx="431" cy="417" r="2" opacity=".7"/>
+      <circle cx="349" cy="75" r="2" opacity=".65"/>
+    </g>
+
+    <ellipse cx="256" cy="220" rx="177" ry="72" transform="rotate(-24 256 220)"
+      fill="none" stroke="url(#orbit)" stroke-width="15"/>
+    <circle cx="256" cy="220" r="104" fill="#ed234b" opacity=".24" filter="url(#soft-glow)"/>
+    <circle cx="256" cy="220" r="88" fill="url(#planet)"/>
+    <path d="M190 188c22-26 56-39 91-35-20 8-34 20-40 36-8 22-4 49 17 75-38-2-70-29-76-63-1-5 2-9 8-13z"
+      fill="#ffb0ac" opacity=".38"/>
+    <path d="M185 247c39 20 84 19 123-3-18 37-54 57-89 49-18-4-31-18-34-34-1-4-1-8 0-12z"
+      fill="#74112e" opacity=".36"/>
+    <circle cx="228" cy="184" r="12" fill="#fff0e8" opacity=".75"/>
+    <circle cx="375" cy="156" r="11" fill="#ff9eae"/>
+    <circle cx="375" cy="156" r="5" fill="#fff0f2"/>
+
+    <rect x="133" y="349" width="246" height="108" rx="27"
+      fill="url(#panel)" stroke="#6b2941" stroke-width="3"/>
+    <rect x="161" y="371" width="190" height="14" rx="7" fill="#3c182a"/>
+    <rect x="166" y="408" width="34" height="22" rx="7" fill="#f54261"/>
+    <rect x="215" y="408" width="34" height="22" rx="7" fill="#63233c"/>
+    <rect x="264" y="408" width="34" height="22" rx="7" fill="#63233c"/>
+    <rect x="313" y="408" width="34" height="22" rx="7" fill="#63233c"/>
+    <rect x="166" y="439" width="34" height="8" rx="4" fill="#a83b56" opacity=".82"/>
+    <rect x="215" y="439" width="34" height="8" rx="4" fill="#a83b56" opacity=".62"/>
+    <rect x="264" y="439" width="34" height="8" rx="4" fill="#a83b56" opacity=".62"/>
+    <rect x="313" y="439" width="34" height="8" rx="4" fill="#a83b56" opacity=".62"/>
+  </g>
+
+  <rect x="12" y="12" width="488" height="488" rx="112"
+    fill="none" stroke="#ff667f" stroke-opacity=".48" stroke-width="3"/>
+</svg>

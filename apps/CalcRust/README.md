@@ -1,6 +1,9 @@
 # CalcRust
 
+![Логотип CalcRust](assets/calcrust-logo.png)
+
 Настольный калькулятор в космическом красно-чёрном стиле.
+Первая стабильная версия — **v1.0.0**.
 
 ## Возможности
 
@@ -12,6 +15,8 @@
 
 Цифры и операторы можно вводить с клавиатуры. Нажмите `Enter`, чтобы вычислить, `Backspace`, чтобы удалить символ, или `Esc`, чтобы очистить выражение.
 
-## Windows
+## Скачать для Windows
 
-Последняя Windows x64 сборка доступна на [странице сборок CalcRust](https://github.com/paqoe666/NXT-Studios/actions/workflows/calcrust-windows.yml?query=branch%3Amain). Откройте последний успешный запуск, скачайте артефакт `CalcRust-windows-x64`, распакуйте ZIP и запустите `CalcRust.exe`. Устанавливать Rust не нужно.
+Откройте [последний релиз CalcRust](https://github.com/paqoe666/NXT-Studios/releases/latest) и скачайте `CalcRust-windows-x64.zip` или отдельный `CalcRust.exe`. Распакуйте ZIP и запустите приложение — устанавливать Rust не нужно.
+
+Исходный векторный логотип и PNG-версия находятся в [`assets/`](assets/).

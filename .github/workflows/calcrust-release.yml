@@ -1,0 +1,60 @@
+name: CalcRust Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        shell: pwsh
+        run: |
+          $rustup = Join-Path $env:TEMP "rustup-init.exe"
+          Invoke-WebRequest -Uri "https://win.rustup.rs/x86_64" -OutFile $rustup
+          & $rustup -y --profile minimal --default-host x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "$env:USERPROFILE\.cargo\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Run calculator tests
+        shell: pwsh
+        working-directory: apps/CalcRust
+        run: cargo test --locked
+
+      - name: Build Windows application
+        shell: pwsh
+        working-directory: apps/CalcRust
+        run: cargo build --release --locked
+
+      - name: Package release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "apps/CalcRust/dist" | Out-Null
+          Copy-Item "apps/CalcRust/target/release/calcrust.exe" "apps/CalcRust/dist/CalcRust.exe" -Force
+          Compress-Archive -Path "apps/CalcRust/dist/CalcRust.exe" -DestinationPath "apps/CalcRust/dist/CalcRust-windows-x64.zip" -CompressionLevel Optimal -Force
+
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME
+          gh release create $version `
+            apps/CalcRust/dist/CalcRust.exe `
+            apps/CalcRust/dist/CalcRust-windows-x64.zip `
+            apps/CalcRust/assets/calcrust-logo.png `
+            apps/CalcRust/assets/calcrust-logo.svg `
+            --title "CalcRust $version" `
+            --notes-file apps/CalcRust/RELEASE_NOTES.md `
+            --verify-tag
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

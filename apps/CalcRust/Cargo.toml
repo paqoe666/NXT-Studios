@@ -1,9 +1,12 @@
 [package]
 name = "calcrust"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 description = "A cosmic desktop calculator built with Rust"
 
 [dependencies]
 eframe = "0.29"
 rodio = "0.19"
+
+[build-dependencies]
+winres = "0.1.12"

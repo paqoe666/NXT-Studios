@@ -4,7 +4,7 @@
 
 Наши проекты:
 - ⛏️ **NXT World** — наш Minecraft-сервер
-- 🧮 **CalcRust** — космический калькулятор на Rust (`apps/CalcRust/`)
+- 🧮 **CalcRust** — космический калькулятор на Rust ([скачать v1.0.0](https://github.com/paqoe666/NXT-Studios/releases/latest))
 
 ---
 
