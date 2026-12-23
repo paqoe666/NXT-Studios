@@ -13,4 +13,4 @@
 
 ## Windows
 
-Публичный релиз `.exe` пока не опубликован. Когда появится готовая версия, ссылка на скачивание будет добавлена сюда.
+Тестовая сборка для Windows x64 доступна в [CalcRust Windows build](https://github.com/paqoe666/NXT-Studios/actions/runs/51294382403). Скачайте артефакт `CalcRust-windows-x64`, распакуйте ZIP и запустите `CalcRust.exe`. Устанавливать Rust не нужно.
