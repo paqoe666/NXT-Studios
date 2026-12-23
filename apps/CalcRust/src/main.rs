@@ -348,7 +348,7 @@ impl CalcRustApp {
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if let Some(error) = &self.audio_error {
                             ui.label(RichText::new("ЗВУК НЕДОСТУПЕН").size(8.0).color(MUTED))
-                                .on_hover_text(error);
+                                .on_hover_text(error.as_str());
                         }
                     });
                 });
