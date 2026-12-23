@@ -1,0 +1,50 @@
+name: CalcRust Windows
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "apps/CalcRust/**"
+      - ".github/workflows/calcrust-windows.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        shell: pwsh
+        run: |
+          $rustup = Join-Path $env:TEMP "rustup-init.exe"
+          Invoke-WebRequest -Uri "https://win.rustup.rs/x86_64" -OutFile $rustup
+          & $rustup -y --profile minimal --default-host x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "$env:USERPROFILE\.cargo\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Run calculator tests
+        shell: pwsh
+        working-directory: apps/CalcRust
+        run: cargo test --locked
+
+      - name: Build Windows application
+        shell: pwsh
+        working-directory: apps/CalcRust
+        run: cargo build --release --locked
+
+      - name: Package executable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "apps/CalcRust/dist" | Out-Null
+          Copy-Item "apps/CalcRust/target/release/calcrust.exe" "apps/CalcRust/dist/CalcRust.exe" -Force
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: CalcRust-windows-x64
+          path: apps/CalcRust/dist/CalcRust.exe
+          if-no-files-found: error
+          retention-days: 14
