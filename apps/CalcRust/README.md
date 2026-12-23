@@ -14,4 +14,4 @@
 
 ## Windows
 
-Тестовая сборка для Windows x64 доступна в [CalcRust Windows build](https://github.com/paqoe666/NXT-Studios/actions/runs/51294382403). Скачайте артефакт `CalcRust-windows-x64`, распакуйте ZIP и запустите `CalcRust.exe`. Устанавливать Rust не нужно.
+Последняя Windows x64 сборка доступна на [странице сборок CalcRust](https://github.com/paqoe666/NXT-Studios/actions/workflows/calcrust-windows.yml?query=branch%3Amain). Откройте последний успешный запуск, скачайте артефакт `CalcRust-windows-x64`, распакуйте ZIP и запустите `CalcRust.exe`. Устанавливать Rust не нужно.

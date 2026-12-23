@@ -333,7 +333,7 @@ impl CalcRustApp {
     fn draw_display(&self, ui: &mut egui::Ui) {
         egui::Frame::none()
             .fill(PANEL)
-            .stroke(Stroke::new(1.0, PANEL_EDGE))
+            .stroke(Stroke::new(1.0_f32, PANEL_EDGE))
             .rounding(egui::Rounding::same(18.0))
             .inner_margin(egui::Margin::same(17.0))
             .show(ui, |ui| {
@@ -418,15 +418,15 @@ impl CalcRustApp {
         ];
         if self.scientific_mode {
             rows.extend([
-                &["asin", "acos", "atan", "ln", "log"],
-                &["abs", "exp", "floor", "ceil", "log2"],
+                &["asin", "acos", "atan", "ln", "log"][..],
+                &["abs", "exp", "floor", "ceil", "log2"][..],
             ]);
         }
 
         let button_width = ((ui.available_width() - 52.0) / 5.0).max(44.0);
         egui::Frame::none()
             .fill(Color32::from_rgba_unmultiplied(17, 13, 22, 205))
-            .stroke(Stroke::new(1.0, Color32::from_rgb(42, 29, 42)))
+            .stroke(Stroke::new(1.0_f32, Color32::from_rgb(42, 29, 42)))
             .rounding(egui::Rounding::same(17.0))
             .inner_margin(egui::Margin::same(10.0))
             .show(ui, |ui| {
@@ -482,7 +482,7 @@ impl CalcRustApp {
             button_rect,
             rounding,
             Stroke::new(
-                if hover > 0.1 { 1.1 } else { 0.8 },
+                if hover > 0.1 { 1.1_f32 } else { 0.8_f32 },
                 if hover > 0.1 {
                     ACCENT_BRIGHT
                 } else {
@@ -496,7 +496,7 @@ impl CalcRustApp {
                 button_rect.right_top() - egui::vec2(12.0, 1.0),
             ],
             Stroke::new(
-                0.8,
+                0.8_f32,
                 Color32::from_rgba_unmultiplied(255, 225, 238, (18.0 + hover * 34.0) as u8),
             ),
         );
@@ -538,7 +538,7 @@ impl CalcRustApp {
 
         let selected = egui::Frame::none()
             .fill(Color32::from_rgba_unmultiplied(18, 14, 23, 205))
-            .stroke(Stroke::new(1.0, Color32::from_rgb(40, 29, 42)))
+            .stroke(Stroke::new(1.0_f32, Color32::from_rgb(40, 29, 42)))
             .rounding(egui::Rounding::same(15.0))
             .inner_margin(egui::Margin::same(13.0))
             .show(ui, |ui| {
@@ -551,7 +551,7 @@ impl CalcRustApp {
                                     RichText::new("CLEAR").size(8.0).strong().color(MUTED),
                                 )
                                 .fill(Color32::from_rgb(32, 23, 34))
-                                .stroke(Stroke::new(0.7, PANEL_EDGE))
+                                .stroke(Stroke::new(0.7_f32, PANEL_EDGE))
                                 .rounding(egui::Rounding::same(7.0)),
                             )
                             .clicked()
@@ -652,7 +652,7 @@ fn draw_planet_logo(ui: &mut egui::Ui) {
     painter.circle_stroke(
         center,
         13.0,
-        Stroke::new(1.0, Color32::from_rgb(132, 43, 70)),
+        Stroke::new(1.0_f32, Color32::from_rgb(132, 43, 70)),
     );
 
     let orbit: Vec<egui::Pos2> = (0..=48)
@@ -668,7 +668,7 @@ fn draw_planet_logo(ui: &mut egui::Ui) {
         .collect();
     painter.add(egui::Shape::line(
         orbit,
-        Stroke::new(1.1, Color32::from_rgb(255, 105, 127)),
+        Stroke::new(1.1_f32, Color32::from_rgb(255, 105, 127)),
     ));
     painter.circle_filled(center, 6.5, Color32::from_rgb(229, 48, 76));
     painter.circle_filled(
@@ -698,7 +698,7 @@ fn draw_chip(ui: &mut egui::Ui, label: &str, width: f32, active: bool, tooltip: 
             Color32::from_rgb(29, 23, 34)
         })
         .stroke(Stroke::new(
-            0.8,
+            0.8_f32,
             if active {
                 Color32::from_rgb(137, 48, 69)
             } else {
