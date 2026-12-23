@@ -102,7 +102,7 @@ fn tokenize(expression: &str) -> Result<Vec<Token>, String> {
         if character.is_ascii_alphabetic() {
             let start = index;
             index += 1;
-            while index < characters.len() && characters[index].is_ascii_alphabetic() {
+            while index < characters.len() && characters[index].is_ascii_alphanumeric() {
                 index += 1;
             }
             tokens.push(Token::Identifier(
